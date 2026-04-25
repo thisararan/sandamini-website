@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Sadamini Products Admin</title>
+   <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-brand">
+            <i class="fas fa-seedling"></i>
+            <span>Sadamini Products</span>
+        </div>
+        <div class="nav-user">
+            <a class="btn-profile" href="profile.html"><i class="fas fa-id-card"></i> Profile</a>
+            <i class="fas fa-user-circle"></i>
+            <span>Administrator</span>
+            <button class="btn-logout" onclick="logout()">
+                <i class="fas fa-sign-out-alt"></i> Logout
+            </button>
+        </div>
+    </nav>
+
+    <!-- Main Container -->
+    <div class="container">
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <div class="sidebar-menu">
+                <a href="dashboard.html" class="menu-item active">
+                    <i class="fas fa-tachometer-alt"></i>
+                    <span>Dashboard</span>
+                </a>
+                
+                <a href="inventory.html" class="menu-item">
+                    <i class="fas fa-boxes"></i>
+                    <span>Inventory</span>
+                    <span class="menu-badge" id="inventoryCount">0</span>
+                </a>
+                
+                <a href="suppliers.html" class="menu-item">
+                    <i class="fas fa-truck"></i>
+                    <span>Suppliers</span>
+                    <span class="menu-badge" id="suppliersCount">0</span>
+                </a>
+                
+                <a href="customers.html" class="menu-item">
+                    <i class="fas fa-users"></i>
+                    <span>Customers</span>
+                    <span class="menu-badge" id="customersCount">0</span>
+                </a>
+                
+                <a href="orders.html" class="menu-item">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span>Orders</span>
+                    <span class="menu-badge" id="ordersCount">0</span>
+                </a>
+                
+                <a href="sales.html" class="menu-item">
+                    <i class="fas fa-chart-line"></i>
+                    <span>Sales</span>
+                </a>
+                <a href="profile.html" class="menu-item active">
+                    <i class="fas fa-id-card"></i>
+                    <span>Profile</span>
+                </a>
+            </div>
+        </div>
+
+        <!-- Content Area -->
+        <div class="content">
+            <div class="page-header">
+                <h2><i class="fas fa-tachometer-alt"></i> Dashboard</h2>
+                <p>Welcome to Sadamini Products Admin Panel</p>
+            </div>
+            
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon" style="color: #dc3545;">
+                        <i class="fas fa-box"></i>
+                    </div>
+                    <div class="stat-value" id="statProducts">0</div>
+                    <div class="stat-label">Total Products</div>
+                    <a href="inventory.html" class="stat-btn">View Details</a>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-icon" style="color: #28a745;">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <div class="stat-value" id="statCustomers">0</div>
+                    <div class="stat-label">Total Customers</div>
+                    <a href="customers.html" class="stat-btn">View Details</a>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-icon" style="color: #ffc107;">
+                        <i class="fas fa-shopping-cart"></i>
+                    </div>
+                    <div class="stat-value" id="statOrders">0</div>
+                    <div class="stat-label">Pending Orders</div>
+                    <a href="orders.html" class="stat-btn">View Details</a>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-icon" style="color: #17a2b8;">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <div class="stat-value" id="statRevenue">Rs. 0</div>
+                    <div class="stat-label">Total Revenue</div>
+                    <a href="sales.html" class="stat-btn">View Details</a>
+                </div>
+            </div>
+            
+            <div class="recent-activities">
+                <h3>Recent Activities</h3>
+                <div class="activities-list" id="activitiesList">
+                    <div class="activity-item">
+                        <i class="fas fa-user-plus text-success"></i>
+                        <div class="activity-content">
+                            <div class="activity-text">New customer registered: John Silva</div>
+                            <div class="activity-time">2 hours ago</div>
+                        </div>
+                    </div>
+                    <div class="activity-item">
+                        <i class="fas fa-shopping-cart text-info"></i>
+                        <div class="activity-content">
+                            <div class="activity-text">New order received: #ORD-1001</div>
+                            <div class="activity-time">4 hours ago</div>
+                        </div>
+                    </div>
+                    <div class="activity-item">
+                        <i class="fas fa-box text-warning"></i>
+                        <div class="activity-content">
+                            <div class="activity-text">Low stock alert: Red Onions (5 remaining)</div>
+                            <div class="activity-time">1 day ago</div>
+                        </div>
+                    </div>
+                    <div class="activity-item">
+                        <i class="fas fa-truck text-primary"></i>
+                        <div class="activity-content">
+                            <div class="activity-text">Order #ORD-1000 shipped to customer</div>
+                            <div class="activity-time">1 day ago</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="js/api.js"></script>
+    <script src="js/customers.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/dashboard.js"></script>
+    <script>
+        // Check authentication
+        if (!localStorage.getItem('loggedIn')) {
+            window.location.href = 'index.html';
+        }
+    </script>
+</body>
+</html>

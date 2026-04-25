@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sales - Sadamini Products Admin</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+</head>
+
+<body>
+  <nav class="navbar">
+    <div class="nav-brand">
+      <i class="fas fa-seedling"></i>
+      <span>Sadamini Products</span>
+    </div>
+
+    <div class="nav-user">
+      <a class="btn-profile" href="profile.html"><i class="fas fa-id-card"></i> Profile</a>
+      <i class="fas fa-user-circle"></i>
+      <span>Administrator</span>
+      <button class="btn-logout" onclick="logout()">
+        <i class="fas fa-sign-out-alt"></i> Logout
+      </button>
+    </div>
+  </nav>
+
+  <div class="container">
+    <div class="sidebar">
+      <div class="sidebar-menu">
+        <a href="dashboard.html" class="menu-item">
+          <i class="fas fa-tachometer-alt"></i>
+          <span>Dashboard</span>
+        </a>
+
+        <a href="inventory.html" class="menu-item">
+          <i class="fas fa-boxes"></i>
+          <span>Inventory</span>
+          <span class="menu-badge" id="inventoryCount">0</span>
+        </a>
+
+        <a href="suppliers.html" class="menu-item">
+          <i class="fas fa-truck"></i>
+          <span>Suppliers</span>
+          <span class="menu-badge" id="suppliersCount">0</span>
+        </a>
+
+        <a href="customers.html" class="menu-item">
+          <i class="fas fa-users"></i>
+          <span>Customers</span>
+          <span class="menu-badge" id="customersCount">0</span>
+        </a>
+
+        <a href="orders.html" class="menu-item">
+          <i class="fas fa-shopping-cart"></i>
+          <span>Orders</span>
+          <span class="menu-badge" id="ordersCount">0</span>
+        </a>
+
+        <a href="sales.html" class="menu-item active">
+          <i class="fas fa-chart-line"></i>
+          <span>Sales</span>
+
+        <a href="profile.html" class="menu-item active">
+          <i class="fas fa-id-card"></i>
+          <span>Profile</span>
+        </a>
+        </a>
+      </div>
+    </div>
+
+    <div class="content">
+      <div class="page-header">
+        <div>
+          <h2><i class="fas fa-chart-line"></i> Sales Reports</h2>
+          <p>View sales data from completed orders by time period</p>
+        </div>
+        <button class="btn-primary" onclick="loadSales()">
+          <i class="fas fa-sync-alt"></i> Refresh
+        </button>
+      </div>
+
+      <div class="report-controls">
+        <div class="date-filters">
+          <button class="btn-date-filter active" onclick="filterSales('today')">
+            <i class="fas fa-calendar-day"></i> Today
+          </button>
+          <button class="btn-date-filter" onclick="filterSales('yesterday')">
+            <i class="fas fa-calendar"></i> Yesterday
+          </button>
+          <button class="btn-date-filter" onclick="filterSales('week')">
+            <i class="fas fa-calendar-week"></i> This Week
+          </button>
+          <button class="btn-date-filter" onclick="filterSales('month')">
+            <i class="fas fa-calendar-alt"></i> This Month
+          </button>
+          <button class="btn-date-filter" onclick="filterSales('year')">
+            <i class="fas fa-calendar"></i> This Year
+          </button>
+          <button class="btn-date-filter" onclick="filterSales('all')">
+            <i class="fas fa-chart-line"></i> All Time
+          </button>
+        </div>
+
+        <div class="date-range-picker">
+          <input type="date" id="startDate" onchange="filterByDateRange()" />
+          <span>to</span>
+          <input type="date" id="endDate" onchange="filterByDateRange()" />
+          <button class="btn-secondary" onclick="clearDateRange()">
+            <i class="fas fa-times"></i> Clear
+          </button>
+        </div>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-card" style="--stat-color: #ff6b35;">
+          <div class="stat-icon">
+            <i class="fas fa-shopping-bag"></i>
+          </div>
+          <div class="stat-value" id="totalOrders">0</div>
+          <div class="stat-label">Completed Orders</div>
+          <div class="stat-change" id="ordersChange">0</div>
+        </div>
+
+        <div class="stat-card" style="--stat-color: #28a745;">
+          <div class="stat-icon">
+            <i class="fas fa-money-bill-wave"></i>
+          </div>
+          <div class="stat-value" id="totalRevenue">Rs. 0</div>
+          <div class="stat-label">Total Revenue</div>
+          <div class="stat-change" id="revenueChange">0</div>
+        </div>
+
+        <div class="stat-card" style="--stat-color: #17a2b8;">
+          <div class="stat-icon">
+            <i class="fas fa-chart-bar"></i>
+          </div>
+          <div class="stat-value" id="avgSale">Rs. 0</div>
+          <div class="stat-label">Average Sale</div>
+        </div>
+
+        <div class="stat-card" style="--stat-color: #ffc107;">
+          <div class="stat-icon">
+            <i class="fas fa-calendar-check"></i>
+          </div>
+          <div class="stat-value" id="periodLabel">Today</div>
+          <div class="stat-label">Selected Period</div>
+          <div class="stat-change" id="totalItems">0 items</div>
+        </div>
+      </div>
+
+      <div class="export-options" style="margin-bottom: 20px;">
+        <button class="btn-export" onclick="exportSales('csv')">
+          <i class="fas fa-file-csv"></i> CSV
+        </button>
+        <button class="btn-export" onclick="exportSales('excel')">
+          <i class="fas fa-file-excel"></i> Excel
+        </button>
+        <button class="btn-export" onclick="exportSales('pdf')">
+          <i class="fas fa-file-pdf"></i> PDF
+        </button>
+        <button class="btn-export" onclick="window.print()">
+          <i class="fas fa-print"></i> Print
+        </button>
+      </div>
+
+      <div class="table-container">
+        <div class="table-toolbar">
+          <div class="search-box">
+            <i class="fas fa-search"></i>
+            <input
+              type="text"
+              id="searchSales"
+              placeholder="Search by Order ID, Customer, Phone, or Amount..."
+              onkeyup="searchSales()"
+            />
+            <button class="btn-clear" onclick="clearSearch()" id="clearSearchBtn" style="display: none;">
+              <i class="fas fa-times"></i>
+            </button>
+          </div>
+        </div>
+
+        <div class="table-responsive">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Order ID</th>
+                <th>Customer</th>
+                <th>Amount</th>
+                <th>Date & Time</th>
+                <th>Items</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="salesTable">
+              <!-- Sales will be loaded here -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div id="modals-container"></div>
+  <script src="js/api.js"></script>
+  <script src="js/customers.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/sales.js"></script>
+
+  <script>
+    if (!localStorage.getItem('loggedIn')) {
+      window.location.href = 'index.html';
+    }
+    
+    document.addEventListener('DOMContentLoaded', function () {
+      if (typeof updateSidebarCounts === "function") updateSidebarCounts();
+      initSales();
+    });
+    
+    function logout() {
+      localStorage.removeItem('loggedIn');
+      window.location.href = 'index.html';
+    }
+    
+    function clearSearch() {
+      const searchInput = document.getElementById('searchSales');
+      const clearBtn = document.getElementById('clearSearchBtn');
+      if (searchInput) searchInput.value = '';
+      if (clearBtn) clearBtn.style.display = 'none';
+      searchSales();
+    }
+    
+    function clearDateRange() {
+      document.getElementById('startDate').value = '';
+      document.getElementById('endDate').value = '';
+      filterSales('today');
+    }
+  </script>
+  
+  <style>
+    .date-range-picker {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 10px;
+    }
+    
+    .date-range-picker input[type="date"] {
+      padding: 8px 12px;
+      border: 1px solid var(--border-color);
+      border-radius: 6px;
+      font-size: 14px;
+    }
+    
+    .date-range-picker span {
+      color: var(--text-light);
+    }
+    
+    @media (max-width: 768px) {
+      .date-range-picker {
+        flex-wrap: wrap;
+      }
+    }
+  </style>
+</body>
+</html>

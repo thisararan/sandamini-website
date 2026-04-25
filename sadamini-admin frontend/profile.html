@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Profile - Sadamini Products Admin</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <nav class="navbar">
+    <div class="nav-brand">
+      <i class="fas fa-seedling"></i>
+      <span>Sadamini Products</span>
+    </div>
+
+    <div class="nav-user">
+      <i class="fas fa-user-circle"></i>
+      <span id="navUserName">Administrator</span>
+
+      <a class="btn-profile" href="profile.html" title="Profile">
+        <i class="fas fa-id-card"></i> Profile
+      </a>
+
+      <button class="btn-logout" onclick="logout()">
+        <i class="fas fa-sign-out-alt"></i> Logout
+      </button>
+    </div>
+  </nav>
+
+  <div class="container">
+    <div class="sidebar">
+      <div class="sidebar-menu">
+        <a href="dashboard.html" class="menu-item">
+          <i class="fas fa-tachometer-alt"></i>
+          <span>Dashboard</span>
+        </a>
+
+        <a href="inventory.html" class="menu-item">
+          <i class="fas fa-boxes"></i>
+          <span>Inventory</span>
+          <span class="menu-badge" id="inventoryCount">0</span>
+        </a>
+
+        <a href="suppliers.html" class="menu-item">
+          <i class="fas fa-truck"></i>
+          <span>Suppliers</span>
+          <span class="menu-badge" id="suppliersCount">0</span>
+        </a>
+
+        <a href="customers.html" class="menu-item">
+          <i class="fas fa-users"></i>
+          <span>Customers</span>
+          <span class="menu-badge" id="customersCount">0</span>
+        </a>
+
+        <a href="orders.html" class="menu-item">
+          <i class="fas fa-shopping-cart"></i>
+          <span>Orders</span>
+          <span class="menu-badge" id="ordersCount">0</span>
+        </a>
+
+        <a href="sales.html" class="menu-item">
+          <i class="fas fa-chart-line"></i>
+          <span>Sales</span>
+        </a>
+
+        <a href="profile.html" class="menu-item active">
+          <i class="fas fa-id-card"></i>
+          <span>Profile</span>
+        </a>
+      </div>
+    </div>
+
+    <div class="content">
+      <div class="page-header">
+        <div>
+          <h2><i class="fas fa-id-card"></i> Administrator Profile</h2>
+          <p>View and update your profile details</p>
+        </div>
+
+        <button class="btn-primary" onclick="showEditProfileModal()">
+          <i class="fas fa-pen"></i> Edit Profile
+        </button>
+      </div>
+
+      <div class="profile-grid">
+        <div class="profile-card">
+          <div class="profile-card-header">
+            <div class="profile-avatar" id="profileAvatar">A</div>
+            <div>
+              <div class="profile-name" id="profileName">Administrator</div>
+              <div class="profile-role" id="profileRole">Administrator</div>
+            </div>
+          </div>
+
+          <div class="profile-details">
+            <div class="profile-row">
+              <div class="profile-label">Email</div>
+              <div class="profile-value" id="profileEmail">admin@sadamini.com</div>
+            </div>
+
+            <div class="profile-row">
+              <div class="profile-label">Phone</div>
+              <div class="profile-value" id="profilePhone">-</div>
+            </div>
+
+            <div class="profile-row">
+              <div class="profile-label">Last Updated</div>
+              <div class="profile-value" id="profileUpdated">-</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="profile-card">
+          <div class="profile-section-title">
+            <i class="fas fa-shield-alt"></i> Account
+          </div>
+
+          <div class="profile-details">
+            <div class="profile-row">
+              <div class="profile-label">Login Email</div>
+              <div class="profile-value" id="profileLoginEmail">-</div>
+            </div>
+
+            <div class="profile-row">
+              <div class="profile-label">Status</div>
+              <div class="profile-value">
+                <span class="badge badge-success">Active</span>
+              </div>
+            </div>
+          </div>
+
+          <div style="margin-top: 14px;">
+            <button class="btn-secondary" onclick="resetProfileToDefault()">
+              <i class="fas fa-rotate-left"></i> Reset to Default
+            </button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div id="modals-container"></div>
+  <script src="js/api.js"></script>
+  <script src="js/customers.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/profile.js"></script>
+  <script>
+    if (localStorage.getItem('loggedIn') !== 'true') {
+      window.location.href = 'index.html';
+    }
+    document.addEventListener('DOMContentLoaded', function () {
+      if (typeof updateSidebarCounts === "function") updateSidebarCounts();
+      loadProfile();
+    });
+  </script>
+</body>
+</html>

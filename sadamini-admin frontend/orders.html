@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Orders - Sadamini Products Admin</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-brand">
+            <i class="fas fa-seedling"></i>
+            <span>Sadamini Products</span>
+        </div>
+        <div class="nav-user">
+            <a class="btn-profile" href="profile.html"><i class="fas fa-id-card"></i> Profile</a>
+            <i class="fas fa-user-circle"></i>
+            <span>Administrator</span>
+            <button class="btn-logout" onclick="logout()">
+                <i class="fas fa-sign-out-alt"></i> Logout
+            </button>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="sidebar">
+            <div class="sidebar-menu">
+                <a href="dashboard.html" class="menu-item">
+                    <i class="fas fa-tachometer-alt"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="inventory.html" class="menu-item">
+                    <i class="fas fa-boxes"></i>
+                    <span>Inventory</span>
+                    <span class="menu-badge" id="inventoryCount">0</span>
+                </a>
+                <a href="suppliers.html" class="menu-item">
+                    <i class="fas fa-truck"></i>
+                    <span>Suppliers</span>
+                    <span class="menu-badge" id="suppliersCount">0</span>
+                </a>
+                <a href="customers.html" class="menu-item">
+                    <i class="fas fa-users"></i>
+                    <span>Customers</span>
+                    <span class="menu-badge" id="customersCount">0</span>
+                </a>
+                <a href="orders.html" class="menu-item active">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span>Orders</span>
+                    <span class="menu-badge" id="ordersCount">0</span>
+                </a>
+                <a href="sales.html" class="menu-item">
+                    <i class="fas fa-chart-line"></i>
+                    <span>Sales</span>
+                </a>
+                <a href="profile.html" class="menu-item">
+                    <i class="fas fa-id-card"></i>
+                    <span>Profile</span>
+                </a>
+            </div>
+        </div>
+
+        <div class="content">
+            <div class="page-header">
+                <h2><i class="fas fa-shopping-cart"></i> Orders Management</h2>
+                <p>Manage customer orders and deliveries</p>
+
+                <div style="display:flex; gap:10px; flex-wrap:wrap;">
+                    <button class="btn-primary" onclick="showAddOrderModal()">
+                        <i class="fas fa-plus"></i> Create Order
+                    </button>
+
+                    <!-- ✅ NEW: Manage Returns/Refunds button -->
+                    <button class="btn-secondary" onclick="scrollToReturns()">
+                        <i class="fas fa-undo"></i> Manage Returns/Refunds
+                    </button>
+                </div>
+            </div>
+
+            <!-- Search Bar -->
+            <div class="search-section">
+                <div class="search-box">
+                    <i class="fas fa-search"></i>
+                    <input 
+                        type="text" 
+                        id="searchOrders" 
+                        placeholder="Search by Customer Name, Order ID, Phone, or Status..." 
+                        onkeyup="searchOrders()"
+                    >
+                    <button class="btn-clear" onclick="clearSearch()" id="clearSearchBtn" style="display: none;">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                <div class="filter-options">
+                    <select id="statusFilter" onchange="filterOrders()">
+                        <option value="">All Status</option>
+                        <option value="Delivery">Delivery</option>
+                        <option value="Pending">Pending</option>
+                        <option value="Completed">Completed</option>
+                        <option value="Cancelled">Cancelled</option>
+                    </select>
+                    <select id="dateFilter" onchange="filterOrders()">
+                        <option value="">All Dates</option>
+                        <option value="today">Today</option>
+                        <option value="week">This Week</option>
+                        <option value="month">This Month</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="table-container">
+                <div class="table-responsive">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Order ID</th>
+                                <th>Customer</th>
+                                <th>Items</th>
+                                <th>Amount</th>
+                                <th>Date</th>
+                                <th>Address</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="ordersTable">
+                            <!-- Orders will be loaded here -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- ✅ NEW: Returns / Refunds Management -->
+            <div id="returnsSection" style="margin-top: 35px;">
+                <div class="page-header" style="margin-bottom: 15px;">
+                    <h2><i class="fas fa-undo"></i> Returns / Refunds</h2>
+                    <p>Approve, reject and refund customer returns</p>
+                </div>
+
+                <div class="search-section">
+                    <div class="search-box">
+                        <i class="fas fa-search"></i>
+                        <input 
+                            type="text" 
+                            id="searchReturns" 
+                            placeholder="Search Return ID, Order ID, Customer, Phone, Status..." 
+                            onkeyup="searchReturns()"
+                        >
+                        <button class="btn-clear" onclick="clearReturnSearch()" id="clearReturnSearchBtn" style="display: none;">
+                            <i class="fas fa-times"></i>
+                        </button>
+                    </div>
+
+                    <div class="filter-options">
+                        <select id="returnStatusFilter" onchange="filterReturns()">
+                            <option value="">All Status</option>
+                            <option value="Requested">Requested</option>
+                            <option value="Approved">Approved</option>
+                            <option value="Refunded">Refunded</option>
+                            <option value="Rejected">Rejected</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="table-container">
+                    <div class="table-responsive">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Return ID</th>
+                                    <th>Order ID</th>
+                                    <th>Customer</th>
+                                    <th>Refund Amount</th>
+                                    <th>Method</th>
+                                    <th>Status</th>
+                                    <th>Date</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="returnsTable">
+                                <!-- Returns will be loaded here -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <div id="modals-container"></div>
+    <script src="js/api.js"></script>
+    <script src="js/inventory.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/orders.js"></script>
+    <script>
+        if (!localStorage.getItem('loggedIn')) {
+            window.location.href = 'index.html';
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            updateSidebarCounts();
+            loadOrders();
+            loadReturns(); // ✅ NEW
+        });
+
+        function logout() {
+            localStorage.removeItem('loggedIn');
+            window.location.href = 'index.html';
+        }
+
+        // ✅ NEW helper
+        function scrollToReturns(){
+            const el = document.getElementById("returnsSection");
+            if(el) el.scrollIntoView({behavior:"smooth", block:"start"});
+        }
+    </script>
+</body>
+</html>

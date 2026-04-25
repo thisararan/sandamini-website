@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login - Sadamini Products Admin</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body class="login-page">
+  <div class="login-container">
+    <div class="login-card">
+      <div class="logo">
+        <h1><i class="fas fa-seedling"></i> Sadamini Products</h1>
+        <p>Admin Panel</p>
+      </div>
+
+      <form class="login-form" id="loginForm">
+        <div class="input-group">
+          <label for="email">Email Address</label>
+          <div class="input-with-icon">
+            <i class="fas fa-envelope"></i>
+            <input
+              type="email"
+              id="email"
+              placeholder="admin@sadamini.com"
+              value="admin@sadamini.com"
+              required
+            />
+          </div>
+        </div>
+
+        <div class="input-group password-field">
+          <label for="password">Password</label>
+          <div class="input-with-icon">
+            <i class="fas fa-lock"></i>
+            <input
+              type="password"
+              id="password"
+              placeholder="Enter password"
+              value="123456"
+              required
+            />
+
+            <button
+              type="button"
+              class="password-toggle"
+              id="togglePassword"
+              aria-label="Show password"
+              title="Show password"
+            >
+              <i class="fas fa-eye" id="toggleIcon"></i>
+            </button>
+          </div>
+        </div>
+
+        <button type="submit" class="btn-login" id="loginBtn">
+          <i class="fas fa-sign-in-alt"></i> Login to Dashboard
+          <div class="spinner" id="spinner"></div>
+        </button>
+
+        <div class="login-footer">
+          <p><span class="default-credentials">Default: admin@sadamini.com / 123456</span></p>
+
+          <div class="demo-credentials">
+            <strong><i class="fas fa-info-circle"></i> Demo Credentials</strong>
+            <div><i class="fas fa-envelope"></i> Email: admin@sadamini.com</div>
+            <div><i class="fas fa-key"></i> Password: 123456</div>
+          </div>
+
+          <p style="margin-top: 15px; font-size: 12px;">© 2024 Sadamini Products</p>
+        </div>
+      </form>
+    </div>
+  </div>
+  <script src="js/api.js"></script>
+  <script src="js/login.js"></script>
+</body>
+</html>
